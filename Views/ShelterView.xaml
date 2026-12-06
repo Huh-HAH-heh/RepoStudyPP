@@ -1,0 +1,117 @@
+<UserControl x:Class="RepoStudyPP.Views.ShelterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                    <TextBlock Text="Приют для животных" FontSize="27" FontWeight="Bold" />
+                    <TextBlock Text="Список питомцев и основные сведения о приюте."
+                               Foreground="{StaticResource MutedColor}" />
+                </StackPanel>
+
+                <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+                    <Border Background="White" BorderBrush="#D6D6D6" BorderThickness="1"
+                            Padding="12" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock x:Name="AnimalsCountText" FontSize="25"
+                                       FontWeight="Bold" Foreground="{StaticResource AccentColor}" />
+                            <TextBlock Text="Животных в приюте" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" BorderBrush="#D6D6D6" BorderThickness="1"
+                            Padding="12" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock x:Name="AdoptedCountText" FontSize="25"
+                                       FontWeight="Bold" Foreground="{StaticResource AccentColor}" />
+                            <TextBlock Text="Отданы в семьи" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" BorderBrush="#D6D6D6" BorderThickness="1"
+                            Padding="12" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock x:Name="TreatmentCountText" FontSize="25"
+                                       FontWeight="Bold" Foreground="{StaticResource AccentColor}" />
+                            <TextBlock Text="На лечении" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <Border Background="White" BorderBrush="#D6D6D6" BorderThickness="1"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock x:Name="WaitingCountText" FontSize="25"
+                                       FontWeight="Bold" Foreground="{StaticResource AccentColor}" />
+                            <TextBlock Text="Ожидают семью" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" BorderBrush="#D6D6D6"
+                            BorderThickness="1" Padding="12" Margin="0,0,10,0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <TextBlock Text="Список животных" FontWeight="Bold"
+                                           FontSize="18" Margin="0,0,0,8" />
+                                <TextBox x:Name="AnimalSearchBox" ToolTip="Поиск по кличке или номеру">
+                                    <TextBox.Resources>
+                                        <LinearGradientBrush x:Key="AnimalSearchTextBrush"
+                                                             StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#456C83" Offset="0"/>
+                                            <GradientStop Color="#8B55A5" Offset="0.5"/>
+                                            <GradientStop Color="#D17A55" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </TextBox.Resources>
+                                    <TextBox.Foreground>
+                                        <StaticResource ResourceKey="AnimalSearchTextBrush"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+                                <TextBlock Text="Вид" FontSize="12" />
+                                <ComboBox x:Name="SpeciesFilterBox" />
+                                <TextBlock Text="Пол" FontSize="12" />
+                                <ComboBox x:Name="GenderFilterBox" />
+                                <TextBlock Text="Порода" FontSize="12" />
+                                <ComboBox x:Name="BreedFilterBox" />
+                                <TextBlock x:Name="AnimalCountLabel" Foreground="{StaticResource MutedColor}"
+                                           FontSize="12" Margin="0,0,0,6" />
+                            </StackPanel>
+                            <ListBox x:Name="AnimalsList"
+                                     BorderThickness="0" Background="Transparent">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1"
+                                                Padding="8,9">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" />
+                                                <TextBlock Text="{Binding Number}" Foreground="#666666" FontSize="12" />
+                                                <TextBlock Text="{Binding Details}" Foreground="#666666" FontSize="12" />
+                                                <TextBlock Text="{Binding Status}" Foreground="{StaticResource AccentColor}"
+                                                           FontSize="12" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="White" BorderBrush="#D6D6D6"
+                            BorderThickness="1" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="Карточка животного" FontSize="18" FontWeight="Bold"
+                                       Margin="0,0,0,12" />
+                            <TextBlock x:Name="AnimalDetailsText" Text="Выберите животное из списка."
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            
+</UserControl>

@@ -1,0 +1,53 @@
+<UserControl x:Class="RepoStudyPP.Views.AddAnimalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Border Width="560" Padding="18" Background="White"
+                            BorderBrush="#D6D6D6" BorderThickness="1"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Добавить животное" FontSize="23" FontWeight="Bold" />
+                            <TextBlock Text="Заполните основные сведения для журнала приюта."
+                                       Foreground="{StaticResource MutedColor}" Margin="0,2,0,12" />
+
+                            <TextBlock Text="Кличка *" /><TextBox x:Name="NewAnimalNameBox" />
+                            <TextBlock Text="Номер *" /><TextBox x:Name="NewAnimalNumberBox" />
+                            <TextBlock Text="Вид животного" />
+                            <ComboBox x:Name="NewAnimalSpeciesBox" SelectedIndex="0">
+                                <ComboBoxItem Content="Собака" />
+                                <ComboBoxItem Content="Кошка" />
+                                <ComboBoxItem Content="Другое" />
+                            </ComboBox>
+                            <TextBlock Text="Пол" />
+                            <ComboBox x:Name="NewAnimalGenderBox" SelectedIndex="0">
+                                <ComboBoxItem Content="Самка" />
+                                <ComboBoxItem Content="Самец" />
+                            </ComboBox>
+                            <TextBlock Text="Порода" /><TextBox x:Name="NewAnimalBreedBox" />
+                            <TextBlock Text="Окрас" /><TextBox x:Name="NewAnimalColorBox" />
+                            <TextBlock Text="Возраст" /><TextBox x:Name="NewAnimalAgeBox" />
+                            <TextBlock Text="Вес" /><TextBox x:Name="NewAnimalWeightBox" />
+                            <TextBlock Text="Прививки" /><TextBox x:Name="NewAnimalVaccinationsBox" />
+                            <TextBlock Text="Фото (имя файла или путь)" /><TextBox x:Name="NewAnimalPhotoBox" />
+                            <TextBlock Text="Дата поступления (ДД.ММ.ГГГГ)" />
+                            <TextBox x:Name="NewAnimalDateBox" />
+                            <TextBlock Text="Размер" />
+                            <ComboBox x:Name="NewAnimalSizeBox" SelectedIndex="1">
+                                <ComboBoxItem Content="Маленький" />
+                                <ComboBoxItem Content="Средний" />
+                                <ComboBoxItem Content="Крупный" />
+                            </ComboBox>
+
+                            <TextBlock x:Name="AddAnimalErrorText" Foreground="#A53131"
+                                       TextWrapping="Wrap" Margin="0,2,0,6" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Сохранить" x:Name="SaveAnimalButton" />
+                                <Button Content="Отмена" x:Name="OpenShelterButton"
+                                        Background="#E1E4E5" Foreground="#252525" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            
+</UserControl>
