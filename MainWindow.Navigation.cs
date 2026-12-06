@@ -57,16 +57,16 @@ public partial class MainWindow
             return;
         }
 
-        AddAnimalPage.AddAnimalPage.NewAnimalNameBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalNumberBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalBreedBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalColorBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalAgeBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalWeightBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalVaccinationsBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalPhotoBox.Text = "";
-        AddAnimalPage.AddAnimalPage.NewAnimalDateBox.Text = DateTime.Today.ToString("dd.MM.yyyy");
-        AddAnimalPage.AddAnimalPage.AddAnimalErrorText.Text = "";
+        AddAnimalPage.NewAnimalNameBox.Text = "";
+        AddAnimalPage.NewAnimalNumberBox.Text = "";
+        AddAnimalPage.NewAnimalBreedBox.Text = "";
+        AddAnimalPage.NewAnimalColorBox.Text = "";
+        AddAnimalPage.NewAnimalAgeBox.Text = "";
+        AddAnimalPage.NewAnimalWeightBox.Text = "";
+        AddAnimalPage.NewAnimalVaccinationsBox.Text = "";
+        AddAnimalPage.NewAnimalPhotoBox.Text = "";
+        AddAnimalPage.NewAnimalDateBox.Text = DateTime.Today.ToString("dd.MM.yyyy");
+        AddAnimalPage.AddAnimalErrorText.Text = "";
         ShowPage(AddAnimalPage);
     }
 }

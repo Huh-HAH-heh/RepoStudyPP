@@ -10,35 +10,35 @@ public partial class MainWindow
 {
     private void RequestTypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (RequestsPage.RequestsPage.AdoptionRequestFields is null || RequestsPage.RequestsPage.SurrenderRequestFields is null)
+        if (RequestsPage.AdoptionRequestFields is null || RequestsPage.SurrenderRequestFields is null)
             return;
 
-        bool adoption = (RequestsPage.RequestsPage.RequestTypeBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Adoption";
-        RequestsPage.RequestsPage.AdoptionRequestFields.Visibility = adoption ? Visibility.Visible : Visibility.Collapsed;
-        RequestsPage.RequestsPage.SurrenderRequestFields.Visibility = adoption ? Visibility.Collapsed : Visibility.Visible;
+        bool adoption = (RequestsPage.RequestTypeBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Adoption";
+        RequestsPage.AdoptionRequestFields.Visibility = adoption ? Visibility.Visible : Visibility.Collapsed;
+        RequestsPage.SurrenderRequestFields.Visibility = adoption ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void UpdateRequestFormAccess()
     {
         bool canCreate = _currentUser is null || IsClient;
-        RequestsPage.RequestsPage.RequestFormCard.Visibility = canCreate ? Visibility.Visible : Visibility.Collapsed;
-        RequestsPage.RequestsPage.RequestJournalCard.Visibility = _currentUser is null
+        RequestsPage.RequestFormCard.Visibility = canCreate ? Visibility.Visible : Visibility.Collapsed;
+        RequestsPage.RequestJournalCard.Visibility = _currentUser is null
             ? Visibility.Collapsed : Visibility.Visible;
 
-        RequestsPage.RequestsPage.RequestClientNameBox.Text = _currentUser?.FullName ?? "";
-        RequestsPage.RequestsPage.RequestClientPhoneBox.Text = _currentUser?.Phone ?? "";
-        RequestsPage.RequestsPage.RequestClientNameBox.IsReadOnly = _currentUser is not null;
-        RequestsPage.RequestsPage.RequestClientPhoneBox.IsReadOnly = _currentUser is not null;
+        RequestsPage.RequestClientNameBox.Text = _currentUser?.FullName ?? "";
+        RequestsPage.RequestClientPhoneBox.Text = _currentUser?.Phone ?? "";
+        RequestsPage.RequestClientNameBox.IsReadOnly = _currentUser is not null;
+        RequestsPage.RequestClientPhoneBox.IsReadOnly = _currentUser is not null;
 
-        RequestsPage.RequestsPage.RequestAnimalBox.ItemsSource = AnimalStore.Animals
+        RequestsPage.RequestAnimalBox.ItemsSource = AnimalStore.Animals
             .Where(a => a.Status != "На лечении")
             .ToList();
-        RequestsPage.RequestsPage.RequestAnimalBox.SelectedItem = null;
+        RequestsPage.RequestAnimalBox.SelectedItem = null;
     }
 
     private void RefreshRequestList()
     {
-        if (RequestsPage.RequestsPage.RequestsList is null)
+        if (RequestsPage.RequestsList is null)
             return;
 
         IEnumerable<RequestItem> requests = RequestStore.Requests;
@@ -54,40 +54,40 @@ public partial class MainWindow
                            .ThenByDescending(r => r.Id)
                            .ToList();
 
-        RequestsPage.RequestsPage.RequestsList.ItemsSource = list;
-        RequestsPage.RequestsPage.RequestsCountLabel.Text = $"Всего заявок: {list.Count}";
+        RequestsPage.RequestsList.ItemsSource = list;
+        RequestsPage.RequestsCountLabel.Text = $"Всего заявок: {list.Count}";
         _selectedRequest = null;
-        RequestsPage.RequestsPage.ProcessRequestButton.Visibility = Visibility.Collapsed;
+        RequestsPage.ProcessRequestButton.Visibility = Visibility.Collapsed;
     }
 
     private void CreateRequestButton_Click(object sender, RoutedEventArgs e)
     {
-        RequestsPage.RequestsPage.RequestErrorText.Text = "";
+        RequestsPage.RequestErrorText.Text = "";
 
         if (_currentUser is not null && !IsClient)
         {
-            RequestsPage.RequestsPage.RequestErrorText.Text = "Заявки может оформлять клиент.";
+            RequestsPage.RequestErrorText.Text = "Заявки может оформлять клиент.";
             return;
         }
 
-        string clientName = _currentUser?.FullName ?? RequestsPage.RequestsPage.RequestClientNameBox.Text.Trim();
-        string clientPhone = _currentUser?.Phone ?? RequestsPage.RequestsPage.RequestClientPhoneBox.Text.Trim();
+        string clientName = _currentUser?.FullName ?? RequestsPage.RequestClientNameBox.Text.Trim();
+        string clientPhone = _currentUser?.Phone ?? RequestsPage.RequestClientPhoneBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(clientName) || string.IsNullOrWhiteSpace(clientPhone))
         {
-            RequestsPage.RequestsPage.RequestErrorText.Text = "Укажите ФИО и номер телефона.";
+            RequestsPage.RequestErrorText.Text = "Укажите ФИО и номер телефона.";
             return;
         }
 
-        bool adoption = (RequestsPage.RequestsPage.RequestTypeBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Adoption";
+        bool adoption = (RequestsPage.RequestTypeBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "Adoption";
         string animalNumber = "";
         string animalName = "";
         string description = "";
 
         if (adoption)
         {
-            if (RequestsPage.RequestsPage.RequestAnimalBox.SelectedItem is not AnimalItem animal)
+            if (RequestsPage.RequestAnimalBox.SelectedItem is not AnimalItem animal)
             {
-                RequestsPage.RequestsPage.RequestErrorText.Text = "Выберите животное.";
+                RequestsPage.RequestErrorText.Text = "Выберите животное.";
                 return;
             }
 
@@ -96,18 +96,18 @@ public partial class MainWindow
         }
         else
         {
-            description = RequestsPage.RequestsPage.SurrenderDescriptionBox.Text.Trim();
+            description = RequestsPage.SurrenderDescriptionBox.Text.Trim();
             if (string.IsNullOrWhiteSpace(description))
             {
-                RequestsPage.RequestsPage.RequestErrorText.Text = "Опишите животное, которое хотите передать в приют.";
+                RequestsPage.RequestErrorText.Text = "Опишите животное, которое хотите передать в приют.";
                 return;
             }
         }
 
-        if (!DateTime.TryParseExact(RequestsPage.RequestsPage.RequestDateBox.Text.Trim(), "dd.MM.yyyy",
+        if (!DateTime.TryParseExact(RequestsPage.RequestDateBox.Text.Trim(), "dd.MM.yyyy",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
         {
-            RequestsPage.RequestsPage.RequestErrorText.Text = "Введите дату в формате ДД.ММ.ГГГГ.";
+            RequestsPage.RequestErrorText.Text = "Введите дату в формате ДД.ММ.ГГГГ.";
             return;
         }
 
@@ -126,22 +126,22 @@ public partial class MainWindow
             Date = date
         });
 
-        RequestsPage.RequestsPage.SurrenderDescriptionBox.Text = "";
-        RequestsPage.RequestsPage.RequestAnimalBox.SelectedItem = null;
+        RequestsPage.SurrenderDescriptionBox.Text = "";
+        RequestsPage.RequestAnimalBox.SelectedItem = null;
         RefreshRequestList();
         GlobalMessageText.Text = $"Заявка №{id} оформлена.";
     }
 
     private void RequestsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        _selectedRequest = RequestsPage.RequestsPage.RequestsList.SelectedItem as RequestItem;
+        _selectedRequest = RequestsPage.RequestsList.SelectedItem as RequestItem;
 
         bool canProcess = _selectedRequest is not null
             && (IsAdmin || IsVolunteer)
             && _selectedRequest.TypeValue == RequestType.Adoption
             && _selectedRequest.Status == "Новая";
 
-        RequestsPage.RequestsPage.ProcessRequestButton.Visibility = canProcess
+        RequestsPage.ProcessRequestButton.Visibility = canProcess
             ? Visibility.Visible : Visibility.Collapsed;
     }
 

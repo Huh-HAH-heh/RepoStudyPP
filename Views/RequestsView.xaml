@@ -1,6 +1,7 @@
 <UserControl x:Class="RepoStudyPP.Views.RequestsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="0.9*" />
@@ -72,5 +73,5 @@
                                 Content="Оформить выдачу выбранного животного" Visibility="Collapsed" />
                     </DockPanel>
                 </Border>
-            
+    </Grid>
 </UserControl>
